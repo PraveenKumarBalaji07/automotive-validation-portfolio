@@ -1,0 +1,4 @@
+The ECU sends the speed signal every 100 ms.
+The gateway forwards the speed signal to the cluster.
+
+If the signal is missing, the ECU sets a DTC.
