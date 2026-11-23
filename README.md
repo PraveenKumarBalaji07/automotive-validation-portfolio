@@ -14,7 +14,7 @@ This repo is where I turn that domain experience into hands-on, reproducible tes
 
 | # | Project | What it shows | Status |
 |---|---------|---------------|--------|
-| 01 | [Python basics](01-python-basics/) | Parsing, CLI tools, pytest | In progress · Oct 2026 |
+| 01 | [Python basics](01-python-basics/) | Text and `.asc` log parsing, `CanFrame` validation, CLI with logging | In progress · Nov 2026 |
 | 02 | [CAN log analyzer](02-can-log-analyzer/) | Decode `.asc`/`.blf` with a DBC; cycle-time, timeout and range checks; HTML report; CI | Planned · Nov 2026 |
 | 03 | [CAPL examples](03-capl/) | Cyclic senders, timers, signal access, CAPL test modules | Planned · Nov 2026 |
 | 04 | [UDS diagnostics](04-uds-diagnostics/) | Simulated ECU with a UDS server over ISO-TP; positive and NRC tests | Planned · Dec 2026 |
