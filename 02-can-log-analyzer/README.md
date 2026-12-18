@@ -1,8 +1,21 @@
 # 02 · CAN log analyzer
 
-**Status:** Planned · Nov 2026
+**Status:** In progress · Dec 2026
 
 Automates manual CAN log review: decode Vector `.asc`/`.blf` logs against a DBC and flag violations.
+
+## What works today
+
+`analyzer.py` reads a Vector `.asc` log and:
+
+- parses each Rx frame into timestamp, ID, DLC and data bytes (data sliced by DLC, so trailing fields are ignored)
+- counts messages per CAN ID
+- calculates the gaps between consecutive frames of each ID, in ms
+
+```
+cd 02-can-log-analyzer
+python3 analyzer.py
+```
 
 ## Requirements (to be written)
 
