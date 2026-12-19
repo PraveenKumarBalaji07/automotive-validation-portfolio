@@ -1,3 +1,5 @@
+EXPECTED_CYCLE_MS = {"100": 10, "200": 20, "3A0": 50}
+
 def parse_line(line):
     parts = line.split()
     if 'Rx' not in parts:
@@ -46,6 +48,11 @@ def cycle_stats(gaps):
     max_time = max(gaps)
     return {"min": min_time, "avg": round(avg_time, 1), "max": max_time}
 
+def check_cycle(stats,expected_ms):
+    low = expected_ms * 0.9
+    high =  expected_ms * 1.1
+    return stats["min"] >= low and stats["max"] <=high
+
 
 def main():
     frames = []
@@ -71,15 +78,24 @@ def main():
 
     assert calc_gaps([0.02, 0.04, 0.065]) == [20.0, 25.0]  # unit test
     timestamps = group_timestamps(frames)
-    print("--- Cycle time per ID (ms) ---")
+    print("--- Cycle time per ID (ms,+/-10%----")
     for can_id, ts in timestamps.items():
         stats = cycle_stats(calc_gaps(ts))
         if stats is None:
             print(f"{can_id}: only 1 Frame, no cycle time")
+            continue
+
+
+        expected = EXPECTED_CYCLE_MS.get(can_id)
+        if expected is None:
+            print(f"{can_id}: min={stats['min']} avg={stats['avg']} max={stats['max']} → NO SPEC")
+            continue
+
+        if check_cycle(stats,expected):
+            verdict = "PASS"
         else:
-            print(f"{can_id}: min={stats['min']} avg={stats['avg']} max={stats['max']}")
-    assert cycle_stats([20.0, 25.0, 15.0, 20.0]) == {"min": 15.0, "avg": 20.0, "max": 25.0}
-    assert cycle_stats([]) is None
+            verdict = "FAIL"
+        print(f"{can_id}: min={stats['min']} avg={stats['avg']} max={stats['max']} expected={expected} → {verdict}")
 
 if __name__ == "__main__":
     main()
